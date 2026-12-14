@@ -1,3 +1,6 @@
+create database transport_moto ;
+use transport_moto ;
+
 CREATE TABLE conducteur (
     id_c INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(20) NOT NULL
