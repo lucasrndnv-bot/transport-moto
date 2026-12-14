@@ -1,81 +1,75 @@
-DROP DATABASE IF EXISTS transport_moto;
-CREATE DATABASE transport_moto CHARACTER SET utf8mb4;
+-- base.sql : schéma corrigé (MySQL)
+CREATE DATABASE IF NOT EXISTS transport_moto CHARACTER SET utf8mb4;
 USE transport_moto;
- 
-CREATE TABLE conducteur (
+
+CREATE TABLE IF NOT EXISTS conducteur (
     id_c INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(50) NOT NULL
+    nom  VARCHAR(50) NOT NULL
 );
- 
-CREATE TABLE moto (
-    id_m INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(20) NOT NULL UNIQUE
+
+-- versement_min : versement minimum journalier de la moto (partie 6 du sujet)
+CREATE TABLE IF NOT EXISTS moto (
+    id_m         INT AUTO_INCREMENT PRIMARY KEY,
+    nom          VARCHAR(50) NOT NULL,
+    versement_min INT NOT NULL DEFAULT 0 CHECK (versement_min >= 0)
 );
- 
-CREATE TABLE depot (
+
+CREATE TABLE IF NOT EXISTS depot (
     id_d INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(30) NOT NULL UNIQUE
+    nom  VARCHAR(50) NOT NULL
 );
- 
-CREATE TABLE zone (
+
+CREATE TABLE IF NOT EXISTS zone (
     id_z INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(30) NOT NULL UNIQUE
+    nom  VARCHAR(50) NOT NULL
 );
- 
--- distance connue a l'avance pour chaque couple (depot, zone)
-CREATE TABLE trajet (
-    id_t INT AUTO_INCREMENT PRIMARY KEY,
+
+-- Distance en km pour chaque couple (dépôt, zone)
+CREATE TABLE IF NOT EXISTS distance (
     id_depot INT NOT NULL,
-    id_zone INT NOT NULL,
-    distance_km DECIMAL(6,2) NOT NULL,
-    UNIQUE (id_depot, id_zone),
-    FOREIGN KEY (id_depot) REFERENCES depot(id_d),
-    FOREIGN KEY (id_zone) REFERENCES zone(id_z),
-    CHECK (distance_km > 0)
+    id_zone  INT NOT NULL,
+    km       DECIMAL(6,2) NOT NULL CHECK (km > 0),
+    PRIMARY KEY (id_depot, id_zone),
+    CONSTRAINT fk_distance_depot FOREIGN KEY (id_depot) REFERENCES depot(id_d),
+    CONSTRAINT fk_distance_zone  FOREIGN KEY (id_zone)  REFERENCES zone(id_z)
 );
- 
-CREATE TABLE tournee (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+
+-- lieu_depart / lieu_livraison (texte libre) remplacés par id_depot / id_zone
+CREATE TABLE IF NOT EXISTS tournee (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
     id_conducteur INT NOT NULL,
-    id_moto INT NOT NULL,
-    id_trajet INT NOT NULL,
-    depart DATETIME NOT NULL,
-    arrivee DATETIME NOT NULL,
-    montant INT NOT NULL,
-    carburant INT NOT NULL,
-    FOREIGN KEY (id_conducteur) REFERENCES conducteur(id_c),
-    FOREIGN KEY (id_moto) REFERENCES moto(id_m),
-    FOREIGN KEY (id_trajet) REFERENCES trajet(id_t),
-    CHECK (arrivee > depart),
-    CHECK (montant >= 0),
-    CHECK (carburant >= 0)
+    id_moto       INT NOT NULL,
+    id_depot      INT NOT NULL,
+    id_zone       INT NOT NULL,
+    depart        DATETIME NOT NULL,
+    arrivee       DATETIME NOT NULL,
+    montant       INT NOT NULL,   -- recette (frais de livraison encaissés)
+    carburant     INT NOT NULL,
+    CONSTRAINT fk_tournee_conducteur FOREIGN KEY (id_conducteur) REFERENCES conducteur(id_c),
+    CONSTRAINT fk_tournee_moto       FOREIGN KEY (id_moto)       REFERENCES moto(id_m),
+    CONSTRAINT fk_tournee_distance   FOREIGN KEY (id_depot, id_zone) REFERENCES distance(id_depot, id_zone),
+    CONSTRAINT ck_tournee_montant    CHECK (montant >= 0),
+    CONSTRAINT ck_tournee_carburant  CHECK (carburant >= 0),
+    CONSTRAINT ck_tournee_dates      CHECK (arrivee > depart)
+    -- "montant > carburant" supprimé : une tournée déficitaire doit pouvoir être saisie
 );
- 
--- date_fin NULL : la moto est encore en panne
-CREATE TABLE panne (
-    id_p INT AUTO_INCREMENT PRIMARY KEY,
-    id_moto INT NOT NULL,
+
+CREATE TABLE IF NOT EXISTS panne (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    id_moto    INT NOT NULL,
     date_debut DATE NOT NULL,
-    date_fin DATE NULL,
-    FOREIGN KEY (id_moto) REFERENCES moto(id_m),
-    CHECK (date_fin IS NULL OR date_fin >= date_debut)
+    date_fin   DATE NOT NULL,
+    CONSTRAINT fk_panne_moto FOREIGN KEY (id_moto) REFERENCES moto(id_m),
+    CONSTRAINT ck_panne_dates CHECK (date_fin >= date_debut)
 );
- 
--- historique : on ajoute une ligne, on ne modifie pas les anciennes
-CREATE TABLE versement_min (
-    id_moto INT NOT NULL,
-    date_effet DATE NOT NULL,
-    montant INT NOT NULL,
-    PRIMARY KEY (id_moto, date_effet),
-    FOREIGN KEY (id_moto) REFERENCES moto(id_m),
-    CHECK (montant >= 0)
+
+-- Pourcentages de salaire historisés : on prend la ligne la plus récente
+-- dont date_application <= jour du calcul, donc les anciens salaires ne changent pas.
+CREATE TABLE IF NOT EXISTS parametre_salaire (
+    id               INT AUTO_INCREMENT PRIMARY KEY,
+    date_application DATE NOT NULL,
+    pct_atteint      DECIMAL(5,2) NOT NULL,  -- versement >= minimum (25 %)
+    pct_non_atteint  DECIMAL(5,2) NOT NULL   -- versement <  minimum (8 %)
 );
- 
-CREATE TABLE taux_salaire (
-    date_effet DATE PRIMARY KEY,
-    taux_atteint DECIMAL(5,2) NOT NULL,
-    taux_non_atteint DECIMAL(5,2) NOT NULL,
-    CHECK (taux_atteint BETWEEN 0 AND 100),
-    CHECK (taux_non_atteint BETWEEN 0 AND 100)
-);
- 
+INSERT INTO parametre_salaire (date_application, pct_atteint, pct_non_atteint)
+VALUES ('2000-01-01', 25, 8);

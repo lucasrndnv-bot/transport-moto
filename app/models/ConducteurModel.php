@@ -1,8 +1,19 @@
 <?php
-use app\controllers\ConducteurController;
+namespace App\models;
 
-Flight::route('GET /', function () {
-    echo 'Accueil OK';
-});
+use PDO;
 
-Flight::route('GET /conducteurs', [ConducteurController::class, 'index']);
+class ConducteurModel
+{
+    private PDO $db;
+
+    public function __construct(PDO $db)
+    {
+        $this->db = $db;
+    }
+
+    public function all(): array
+    {
+        return $this->db->query('SELECT id_c, nom FROM conducteur ORDER BY nom')->fetchAll();
+    }
+}
