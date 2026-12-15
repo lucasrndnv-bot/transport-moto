@@ -49,21 +49,21 @@
 | [ ✔] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | |fait | |
 | [ ✔] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | fait | |
 | [ ✔] | Connexion à la base configurée et testée | | fait | |
-| [ ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
-| [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
+| [ ✔] | Répartition des tâches entre les deux membres du binôme | | fait | |
+| [ ✔] | Lecture complète du sujet et liste des questions au besoin | | fait | |
 
 ## 1. Conception de la base de données
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | À faire | |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | | À faire | |
-| [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | À faire | |
+| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | en cours | |
+| [ ] | Modèle conceptuel de données (MCD) dessiné | | en cours | |
+| [ ] | Modèle logique de données (MLD) rédigé | |en cours| |
+| [ ✔ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | fait| |
+| [  ✔] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | fait | |
+| [  ✔] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | fait | |
+| [ ✔ ] | Table des pannes de moto (date de début, date de fin) | | fait | |
+| [ ✔ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | fait | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
