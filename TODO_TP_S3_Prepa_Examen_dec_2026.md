@@ -58,7 +58,7 @@
 |---|---|---|---|---|
 | [ ✔ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | fait | |
 | [ ✔ ] | Modèle conceptuel de données (MCD) dessiné | | fait | |
-| [ ✔ ] | Modèle logique de données (MLD) rédigé | |en cours| |
+| [ ✔ ] | Modèle logique de données (MLD) rédigé | |fait| |
 | [ ✔ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | fait| |
 | [ ✔ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | fait | |
 | [ ✔ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | fait | |
@@ -71,12 +71,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé | | À faire | |
-| [ ] | Au moins 4 motos et 4 livreurs | | À faire | |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | | À faire | |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | | À faire | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois | | À faire | |
+| [ ✔ ] | Script `insert_data.sql` créé | | fait | |
+| [ ✔ ] | Au moins 4 motos et 4 livreurs | | fait | |
+| [ ✔ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | | fait | |
+| [ ✔ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | | fait | |
+| [ ✔ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | fait | |
+| [ ✔ ] | Pannes insérées, dont une qui chevauche deux mois | | fait | |
 
 ## 3. Saisie des tournées
 
