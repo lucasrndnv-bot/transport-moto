@@ -104,37 +104,3 @@ DELIMITER ;
 
 
 
-INSERT INTO parametre_salaire (date_application, pct_atteint, pct_non_atteint)
-VALUES ('2000-01-01', 25, 8);
-
-INSERT INTO conducteur (id_c, nom) VALUES
-(1, 'Rakoto'),
-(2, 'Rabe'),
-(3, 'Randria'),
-(4, 'Rasoa');
- 
-INSERT INTO moto (id_m, nom, versement_min) VALUES
-(1, 'Moto 1', 40000),
-(2, 'Moto 2', 40000),
-(3, 'Moto 3', 35000),
-(4, 'Moto 4', 45000);
- 
-INSERT INTO depot (id_d, nom) VALUES
-(1, 'Andraharo'),
-(2, 'Anosizato');
- 
-INSERT INTO zone (id_z, nom) VALUES
-(1, 'Analakely'),
-(2, 'Ivandry'),
-(3, 'Ankorondrano'),
-(4, 'Itaosy');
- 
-INSERT INTO distance (id_depot, id_zone, km) VALUES
-(1, 1, 6.5),
-(1, 2, 5.0),
-(1, 3, 3.0),
-(1, 4, 9.0),
-(2, 1, 5.5),
-(2, 2, 10.0),
-(2, 3, 7.5),
-(2, 4, 4.0);
