@@ -45,23 +45,23 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ✔] | Dépôt Git créé et partagé avec l'enseignant | | fait | |
-| [ ✔] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | |fait | |
-| [ ✔] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | fait | |
-| [ ✔] | Connexion à la base configurée et testée | | fait | |
-| [ ✔] | Répartition des tâches entre les deux membres du binôme | | fait | |
-| [ ✔] | Lecture complète du sujet et liste des questions au besoin | | fait | |
+| [ ✔ ] | Dépôt Git créé et partagé avec l'enseignant | | fait | |
+| [ ✔ ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | |fait | |
+| [ ✔ ] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | fait | |
+| [ ✔ ] | Connexion à la base configurée et testée | | fait | |
+| [ ✔ ] | Répartition des tâches entre les deux membres du binôme | | fait | |
+| [ ✔ ] | Lecture complète du sujet et liste des questions au besoin | | fait | |
 
 ## 1. Conception de la base de données
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | en cours | |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | | en cours | |
-| [ ] | Modèle logique de données (MLD) rédigé | |en cours| |
+| [ ✔ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | fait | |
+| [ ✔ ] | Modèle conceptuel de données (MCD) dessiné | | fait | |
+| [ ✔ ] | Modèle logique de données (MLD) rédigé | |en cours| |
 | [ ✔ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | fait| |
-| [  ✔] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | fait | |
-| [  ✔] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | fait | |
+| [ ✔ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | fait | |
+| [ ✔ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | fait | |
 | [ ✔ ] | Table des pannes de moto (date de début, date de fin) | | fait | |
 | [ ✔ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | fait | |
 

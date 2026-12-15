@@ -71,6 +71,39 @@ CREATE TABLE IF NOT EXISTS parametre_salaire (
     pct_atteint      DECIMAL(5,2) NOT NULL,  -- versement >= minimum (25 %)
     pct_non_atteint  DECIMAL(5,2) NOT NULL   -- versement <  minimum (8 %)
 );
+
+
+
+DELIMITER //
+CREATE TRIGGER tournee_verif BEFORE INSERT ON tournee
+FOR EACH ROW
+BEGIN
+    -- le conducteur est déjà en tournée
+    IF EXISTS (SELECT 1 FROM tournee
+               WHERE id_conducteur = NEW.id_conducteur
+                 AND depart < NEW.arrivee AND arrivee > NEW.depart) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Conducteur déjà en tournée';
+    END IF;
+
+    -- la moto est déjà utilisée
+    IF EXISTS (SELECT 1 FROM tournee
+               WHERE id_moto = NEW.id_moto
+                 AND depart < NEW.arrivee AND arrivee > NEW.depart) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Moto déjà utilisée';
+    END IF;
+
+    -- la moto est en panne
+    IF EXISTS (SELECT 1 FROM panne
+               WHERE id_moto = NEW.id_moto
+                 AND date_debut <= DATE(NEW.arrivee)
+                 AND date_fin   >= DATE(NEW.depart)) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Moto en panne';
+    END IF;
+END//
+DELIMITER ;
+
+
+
 INSERT INTO parametre_salaire (date_application, pct_atteint, pct_non_atteint)
 VALUES ('2000-01-01', 25, 8);
 
